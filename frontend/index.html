@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PhishGuard – Phishing Detector</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🛡</span>
+      <span class="logo-text">PhishGuard</span>
+    </div>
+    <!-- IMPROVEMENT: Updated tagline to reflect 8 models -->
+    <p class="tagline">Real-time phishing detection · 8 ML algorithms · Auto-selects best</p>
+  </header>
+
+  <main class="main-container">
+    <div class="card">
+      <h1 class="card-title">Check a URL or Text</h1>
+      <p class="card-subtitle">
+        Paste any suspicious link, message, or email below. Our ML engine (8 algorithms, auto-selects best) will classify it instantly.
+      </p>
+
+      <div class="input-group">
+        <label for="urlInput" class="input-label">URL / Message / Email Content</label>
+        <textarea id="urlInput" class="input-box" rows="3"
+          placeholder="e.g. http://paypa1-secure-login.com/verify"
+          maxlength="2000"></textarea>
+        <!-- IMPROVEMENT: Character counter for user awareness -->
+        <p class="char-counter"><span id="charCount">0</span> / 2000</p>
+      </div>
+
+      <button id="checkBtn" class="check-btn" onclick="checkInput()">
+        <span id="btnText">Check Now</span>
+        <!-- IMPROVEMENT: Loading spinner already existed, kept and wired properly -->
+        <span id="btnLoader" class="loader hidden"></span>
+      </button>
+
+      <!-- IMPROVEMENT: Clearer, styled error message area -->
+      <p id="errorMsg" class="error-msg hidden"></p>
+
+      <div id="resultBox" class="result-box hidden">
+        <div id="resultIcon" class="result-icon"></div>
+        <div class="result-text-group">
+          <p id="resultLabel" class="result-label"></p>
+          <p id="resultDesc"  class="result-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPROVEMENT: Result History Section -->
+    <div class="history-panel" id="historyPanel" style="display:none;">
+      <div class="history-header">
+        <h2 class="panel-title">Recent Checks</h2>
+        <button class="clear-btn" onclick="clearHistory()">Clear</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+
+    <!-- ML Models Info Panel — IMPROVEMENT: Updated to 8 models -->
+    <div class="models-panel">
+      <h2 class="panel-title">8 ML Algorithms Used</h2>
+      <div class="model-grid">
+        <div class="model-card">
+          <span class="model-num">01</span>
+          <span class="model-name">Logistic Regression</span>
+          <span class="model-desc">Linear baseline — fast & interpretable</span>
+        </div>
+        <div class="model-card">
+          <span class="model-num">02</span>
+          <span class="model-name">Decision Tree</span>
+          <span class="model-desc">Single tree — highly explainable</span>
+        </div>
+        <div class="model-card">
+          <span class="model-num">03</span>
+          <span class="model-name">Random Forest</span>
+          <span class="model-desc">100 decision trees — ensemble power</span>
+        </div>
+        <div class="model-card">
+          <span class="model-num">04</span>
+          <span class="model-name">SVM</span>
+          <span class="model-desc">Support Vector Machine — high-dim text</span>
+        </div>
+        <div class="model-card">
+          <span class="model-num">05</span>
+          <span class="model-name">Naive Bayes</span>
+          <span class="model-desc">Probabilistic text classifier</span>
+        </div>
+        <div class="model-card">
+          <span class="model-num">06</span>
+          <span class="model-name">KNN</span>
+          <span class="model-desc">K-Nearest Neighbors (k=3)</span>
+        </div>
+        <div class="model-card">
+          <span class="model-num">07</span>
+          <span class="model-name">AdaBoost</span>
+          <span class="model-desc">Boosting ensemble — corrects weak learners</span>
+        </div>
+        <div class="model-card">
+          <span class="model-num">08</span>
+          <span class="model-name">Extra Trees</span>
+          <span class="model-desc">Randomized trees — robust to noise</span>
+        </div>
+      </div>
+      <p class="panel-note">🏆 Best model auto-selected by combined F1 + Accuracy score</p>
+    </div>
+
+    <!-- How it works -->
+    <div class="how-it-works">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step"><span class="step-num">01</span><p>Enter URL or text</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="step-num">02</span><p>Java backend validates & forwards</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="step-num">03</span><p>Python runs best ML model</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="step-num">04</span><p>Result shown with confidence %</p></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>PhishGuard · Frontend → Java Spring Boot → Python Flask → 8 ML Models</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
