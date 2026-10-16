@@ -61,6 +61,25 @@
       <div id="historyList" class="history-list"></div>
     </div>
 
+    <section class="chat-panel" aria-labelledby="chatTitle">
+      <div class="chat-header">
+        <div>
+          <h2 id="chatTitle" class="panel-title">PhishGuard AI Assistant</h2>
+          <p class="chat-subtitle">Ask about phishing, suspicious messages, or how PhishGuard works.</p>
+        </div>
+        <button id="clearChatBtn" class="clear-btn" type="button">Clear chat</button>
+      </div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite" aria-label="Chat messages">
+        <div class="chat-message assistant-message">Hi! I can explain phishing signs and help you understand a PhishGuard result. I can’t verify a link by opening it.</div>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <label class="sr-only" for="chatInput">Message the PhishGuard assistant</label>
+        <textarea id="chatInput" class="chat-input" rows="2" maxlength="2000" placeholder="Ask a question…" required></textarea>
+        <button id="chatSendBtn" class="chat-send-btn" type="submit">Send</button>
+      </form>
+      <p id="chatStatus" class="chat-status" role="status">Your message is sent to the configured AI provider.</p>
+    </section>
+
     <!-- ML Models Info Panel — IMPROVEMENT: Updated to 8 models -->
     <div class="models-panel">
       <h2 class="panel-title">8 ML Algorithms Used</h2>

@@ -23,7 +23,11 @@
 # ============================================================
 
 import pickle
+import sys
 import numpy as np
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from sklearn.linear_model            import LogisticRegression
 from sklearn.tree                    import DecisionTreeClassifier

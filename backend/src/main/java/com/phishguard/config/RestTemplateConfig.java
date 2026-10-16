@@ -2,6 +2,7 @@ package com.phishguard.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 
@@ -24,10 +25,21 @@ public class RestTemplateConfig {
     private static final int READ_TIMEOUT_MS = 10000;
 
     @Bean
+    @Primary
     public RestTemplate restTemplate() {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(CONNECT_TIMEOUT_MS);
         factory.setReadTimeout(READ_TIMEOUT_MS);
+        return new RestTemplate(factory);
+    }
+
+    @Bean(name = "openRouterRestTemplate")
+    public RestTemplate openRouterRestTemplate() {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(5000);
+        // 30 second timeout — free models should respond within this window.
+        // Previously was 120s which caused the UI to appear frozen.
+        factory.setReadTimeout(30000);
         return new RestTemplate(factory);
     }
 }

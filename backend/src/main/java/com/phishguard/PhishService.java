@@ -1,6 +1,7 @@
 package com.phishguard;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.ResourceAccessException;
@@ -20,7 +21,8 @@ import java.util.Map;
 public class PhishService {
 
     // URL of the Python Flask ML backend
-    private static final String PYTHON_ML_URL = "http://localhost:5000/predict";
+    @Value("${ml.backend.url:http://127.0.0.1:5000/predict}")
+    private String pythonMlUrl;
 
     // IMPROVEMENT: Injected as a shared bean (configured in RestTemplateConfig.java)
     // Previously: new RestTemplate() was created inside every call — wasteful.
@@ -47,7 +49,7 @@ public class PhishService {
 
             // Send POST to Python Flask and get response
             ResponseEntity<Map> response = restTemplate.exchange(
-                    PYTHON_ML_URL,
+                    pythonMlUrl,
                     HttpMethod.POST,
                     entity,
                     Map.class

@@ -11,9 +11,12 @@
 #  URL: http://localhost:5000
 # ============================================================
 
-import pickle, re
+import pickle, re, sys
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 app = Flask(__name__)
 CORS(app)
@@ -142,4 +145,4 @@ def get_model_info():
 if __name__ == "__main__":
     print("\n🌐 Starting PhishGuard Flask server → http://localhost:5000")
     print("   Press Ctrl+C to stop\n")
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)
